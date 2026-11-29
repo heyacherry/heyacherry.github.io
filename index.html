@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cherry Liang · Software Engineer</title>
+<meta name="description" content="Cherry Liang is an AI-native, product-minded software engineer in Auckland, New Zealand. Most recently on the design system behind Canva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--light:radial-gradient(120% 60% at 50% -8%,#ffffff 0%,rgba(255,255,255,0) 62%);--stage:radial-gradient(70% 62% at 50% 40%,#ffffff 0%,rgba(255,255,255,.55) 38%,rgba(255,255,255,0) 72%),linear-gradient(#f7f6f4,#efeeea);--bg:#f7f6f4;--ink:#1b1b1d;--ink2:#46464c;--mute:#6c6c72;--line:#dedcd8;--card:#fff;--accent:#d7263d}
+html.night{color-scheme:dark;--light:radial-gradient(120% 60% at 50% -8%,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 62%);--stage:radial-gradient(70% 62% at 50% 40%,#26262c 0%,rgba(38,38,44,.5) 40%,rgba(18,18,20,0) 74%),linear-gradient(#141416,#0e0e10);--bg:#121214;--ink:#efefec;--ink2:#c4c4c8;--mute:#93939a;--line:#2b2b30;--card:#1b1b1f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before,#lobby::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--light)}
+#lobby::before{position:absolute;z-index:0;background:var(--stage)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mono{font:500 11px/1.6 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* ================= LOBBY ================= */
+#lobby{position:fixed;inset:0;z-index:50;background:var(--bg);transition:opacity .6s ease}
+#lobby.leave{opacity:0;pointer-events:none}
+#badge{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.lobby-ui{position:absolute;z-index:2;left:0;right:0;bottom:max(32px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px;padding:0 22px;pointer-events:none}
+.hint{margin:0;font-size:14px;color:var(--mute);text-align:center}
+.auto{display:grid;justify-items:center;gap:8px;width:180px;white-space:nowrap;transition:opacity .3s}
+.auto.off{opacity:0}
+.auto i{display:block;width:100%;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.auto b{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.auto span{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.skip{position:absolute;z-index:2;right:12px;top:12px;background:none;border:0;color:var(--mute);font-size:13px;padding:12px;cursor:pointer}
+.skip:hover{color:var(--ink)}
+
+/* ================= OFFICE ================= */
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+.wrap{max-width:700px;margin:0 auto;padding:0 22px}
+.top{padding-top:clamp(48px,10vh,96px)}
+.top h1{font-weight:600;font-size:clamp(26px,5vw,32px);line-height:1.15;letter-spacing:-.02em}
+.top .role{margin-top:6px;color:var(--ink2);font-size:16px}
+.top .mono{margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+.desk3d{position:relative;width:256px;margin:0;cursor:pointer;justify-self:end;--px:2px}
+.desk3d canvas{display:block;margin-left:auto;image-rendering:pixelated;image-rendering:crisp-edges;opacity:0;transition:opacity .4s steps(4)}
+.hud{position:absolute;left:0;right:0;top:calc(var(--px)*4);display:flex;justify-content:space-between;padding:0 calc(var(--px)*4);font:400 calc(var(--px)*4)/1 "Press Start 2P",monospace;color:var(--ink2);letter-spacing:0;pointer-events:none;text-transform:uppercase}
+.hud b{font-weight:400;color:var(--accent)}
+.desk3d.ready canvas{opacity:1}
+
+.tl{position:relative;margin-top:56px;padding-left:32px}
+.rail{position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px)}
+.rail i{position:absolute;left:0;top:0;width:1px;height:var(--p,0px);max-height:100%;background:var(--accent)}
+.mark{position:relative;padding-bottom:40px}
+.mark::before{content:"";position:absolute;left:-32px;top:5px;width:11px;height:11px;border-radius:50%;border:1.5px dashed var(--mute);background:var(--bg)}
+.mark.last{padding-bottom:0}
+.job{position:relative;padding-bottom:44px}
+.job::before{content:"";position:absolute;left:-32px;top:5px;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mute);background:var(--bg);transition:border-color .3s,background .3s}
+.job.on::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 2px var(--bg)}
+.job .mono{display:block;margin-bottom:6px}
+.job h3{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.logo{width:24px;height:24px;flex:none;border-radius:6px;object-fit:contain}
+.job h3 a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.22em;transition:text-decoration-color .2s,color .2s}
+.job h3 a:hover,.job h3 a:focus-visible{text-decoration-color:currentColor;color:var(--accent)}
+.go{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:opacity .2s,transform .2s}
+.job h3 a:hover .go,.job h3 a:focus-visible .go{opacity:1;transform:translate(1px,-1px)}
+.oss span{display:block}
+.nw{white-space:nowrap}
+.oss span+span{margin-top:4px}
+.job .r{color:var(--ink2);margin-top:2px}
+.job .co{color:var(--mute);margin-top:6px;font-size:13.5px;line-height:1.55;max-width:62ch;text-wrap:pretty}
+.job .d{position:relative;color:var(--ink2);margin-top:10px;padding-left:20px;font-size:14px;line-height:1.6;max-width:62ch;text-wrap:pretty}
+.job .d::before{content:"\201C";position:absolute;left:0;top:-.18em;font:600 26px/1 Georgia,"Times New Roman",serif;color:var(--accent);opacity:.8}
+.job ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:6px}
+.job li{position:relative;padding-left:18px;color:var(--ink2);font-size:14px;line-height:1.55}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+
+.sec{margin-top:72px}
+.sec h2{margin-bottom:16px}
+.rows{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row h3{font-weight:500;font-size:14px}
+.row p{color:var(--ink2);font-size:14px}
+
+.bye{margin-top:88px;text-align:center}
+.bye h2{font-weight:600;font-size:18px;letter-spacing:-.01em;text-wrap:balance}
+.bye p{text-wrap:balance}
+.bye p{margin-top:6px;color:var(--ink2)}
+
+.foot{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px}
+.foot a,.foot button{background:none;border:0;padding:10px 2px;cursor:pointer;text-decoration:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--mute)}
+.foot a:hover,.foot button:hover{color:var(--ink)}
+
+@media(max-width:560px){
+  /* reading-first mobile: 15px body, clearer steps, more width for text */
+  .wrap{padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+  .top{grid-template-columns:1fr;gap:20px;padding-top:20px}
+  .desk3d{order:-1;justify-self:center;margin:0}
+  .desk3d canvas{margin:0 auto}
+  .top h1{font-size:30px;letter-spacing:-.025em}
+  .top .role{font-size:16px;margin-top:4px}
+  .top .mono{margin-top:12px}
+  .tl{margin-top:40px;padding-left:24px}
+  .mark::before,.job::before{left:-24px}
+  .mark{padding-bottom:32px}
+  .job{padding-bottom:40px}
+  .job .mono{letter-spacing:.08em;margin-bottom:8px;line-height:1.5}
+  .where{display:block}.where .sep{display:none}
+  .job h3{font-size:18px;gap:9px}
+  .logo{width:22px;height:22px}
+  .job .r{font-size:15px;margin-top:4px}
+  .job .co{font-size:14px;line-height:1.55;margin-top:8px;text-wrap:wrap}
+  .job .d{font-size:15px;line-height:1.6;margin-top:12px;padding-left:18px;text-wrap:wrap}
+  .job .d::before{font-size:24px;top:-.14em}
+  .sec{margin-top:56px}
+  .sec h2{margin-bottom:12px}
+  .row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .row h3{font-size:15px}
+  .row p{font-size:15px;line-height:1.6}
+  .oss span+span{margin-top:6px}
+  .bye{margin-top:64px}
+  .bye h2{font-size:18px}
+  .bye p{font-size:15px;line-height:1.6}
+  .foot{margin-top:48px;padding-bottom:max(32px,env(safe-area-inset-bottom));gap:0 20px}
+  .foot a,.foot button{padding:12px 4px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div id="lobby">
+  <canvas id="badge" aria-hidden="true"></canvas>
+  <div class="lobby-ui">
+    <p class="hint" id="hint">Drag to swing · tap to flip · pull down to clock in</p>
+    <div class="auto off" id="auto" aria-live="polite"><i><b id="autoBar"></b></i><span id="autoTxt">Auto clock-in in 3s</span></div>
+  </div>
+  <button class="skip" id="skip" type="button">Skip</button>
+</div>
+
+<div class="office">
+  <header class="wrap top reveal">
+    <div class="who">
+    <h1>Cherry Liang</h1>
+    <p class="role">Software Engineer</p>
+    <p class="mono" id="clock">Auckland, New Zealand</p>
+    </div>
+    <div class="desk3d" role="img" aria-label="8-bit pixel cat trotting, sitting and hopping; click it to make it jump"><canvas id="desk" aria-hidden="true"></canvas></div>
+  </header>
+
+  <main class="wrap">
+    <section class="tl" id="tl" aria-labelledby="exp-h">
+      <h2 class="sr-only" id="exp-h">Experience</h2>
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <div class="mark reveal"><span class="mono">Next destination · TBD</span></div>
+      <article class="job reveal on">
+        <span class="mono when">Nov 2023 – Nov 2026<span class="where"><span class="sep"> · </span>Remote · Auckland</span></span>
+        <h3><img class="logo" src="assets/logos/canva_logo.jpeg" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://www.canva.com/" rel="noopener" target="_blank">Canva<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Software Engineer, Design System</p>
+        <p class="co">Canva is an online graphic design and visual communication platform with 265M+ monthly users.</p>
+        <p class="d">Built cross-platform UI components, design tokens and API standards adopted by 500+ engineers, shipping breaking changes across Canva's monorepo with zero incidents.</p>
+      </article>
+      <article class="job reveal">
+        <span class="mono when">Nov 2021 – May 2023<span class="where"><span class="sep"> · </span>Remote · Auckland</span></span>
+        <h3><img class="logo" src="assets/logos/subquery_logo.jpeg" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://subquery.network/" rel="noopener" target="_blank">SubQuery<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Senior Software Engineer</p>
+        <p class="co">SubQuery, a sub-venture of OnFinality, is an open protocol for indexing and querying blockchain data.</p>
+        <p class="d">Led development of the Network Explorer and the SubQuery Claim web app, built a shared UI component library and helped mentor the team.</p>
+      </article>
+      <article class="job reveal">
+        <span class="mono when">May 2021 – Nov 2021<span class="where"><span class="sep"> · </span>Remote · Auckland</span></span>
+        <h3><img class="logo" src="assets/logos/palomagroup_logo.jpeg" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://www.palomagroup.com/" rel="noopener" target="_blank">Paloma<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Software Engineer</p>
+        <p class="co">Paloma (previously Dovetail) is a venture studio and digital agency providing software development services.</p>
+        <p class="d">Implemented features for the Afterpay mobile app, used by 13M+ people worldwide.</p>
+      </article>
+      <article class="job reveal">
+        <span class="mono when">Aug 2020 – May 2021<span class="where"><span class="sep"> · </span>Hybrid · Auckland</span></span>
+        <h3><img class="logo" src="assets/logos/asb_bank_logo.jpeg" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://www.asb.co.nz/" rel="noopener" target="_blank">ASB Bank<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Senior Software Engineer</p>
+        <p class="co">ASB Bank is one of New Zealand's leading commercial banks.</p>
+        <p class="d">Solely owned front-end development of an insurance payment portal, from scratch to delivery.</p>
+      </article>
+      <article class="job reveal">
+        <span class="mono when">Jul 2017 – Aug 2020<span class="where"><span class="sep"> · </span>Hybrid · Auckland</span></span>
+        <h3><img class="logo" src="assets/logos/centralityai_logo.jpeg" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://theventurecodex.com/funds/centrality" rel="noopener" target="_blank">Centrality<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Full Stack Developer</p>
+        <p class="co">Centrality is a tech venture ecosystem empowering the blockchain industry.</p>
+        <p class="d">Built an open-source cross-platform crypto wallet and the front end of an Ethereum TGE DApp that raised US$100M+.</p>
+      </article>
+      <article class="job reveal">
+        <span class="mono when">Aug 2015 – Apr 2017<span class="where"><span class="sep"> · </span>Hybrid · Guangzhou, China</span></span>
+        <h3><img class="logo" src="assets/logos/hsbc.png" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"><a href="https://www.hsbc.com/" rel="noopener" target="_blank">HSBC Software Development<span class="sr-only"> (opens in a new tab)</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6.5 5H11v4.5"/></svg></a></h3>
+        <p class="r">Associate Software Developer</p>
+        <p class="co">HSBC Software Development (Guangdong) Limited provides global technology services to HSBC Group.</p>
+        <p class="d">Developed and maintained HSBC's foreign exchange platform with distributed teams across regions.</p>
+      </article>
+      <div class="mark last reveal"><span class="mono">Take-off · Guangzhou → Auckland</span></div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="skills-h">
+      <h2 class="mono" id="skills-h">Toolbox</h2>
+      <div class="rows">
+        <div class="row"><h3>Programming</h3><p>TypeScript, JavaScript, HTML, CSS, GraphQL, SQL</p></div>
+        <div class="row"><h3>Frontend &amp; mobile</h3><p>React, React Native, Next.js, Electron, Redux / Zustand, Tailwind CSS</p></div>
+        <div class="row"><h3>Backend &amp; cloud</h3><p>Node.js, NestJS, Supabase, Cloudflare, Docker, AWS, Sentry</p></div>
+        <div class="row"><h3>AI-native</h3><p>Claude Code, Cursor, Codex, MCP, agent skills</p></div>
+        <div class="row"><h3>Design systems</h3><p>Component API design, design tokens, accessibility, Storybook, Figma</p></div>
+        <div class="row"><h3>Testing</h3><p>Jest, Cypress, Playwright, visual regression &amp; snapshot testing</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal" aria-labelledby="beyond-h">
+      <h2 class="mono" id="beyond-h">Beyond work</h2>
+      <div class="rows">
+        <div class="row"><h3>Open source</h3><p class="oss"><span>GraphiQL · <a href="https://github.com/graphql/graphiql/pull/3022" rel="noopener">Custom storage namespace via createLocalStorage</a></span><span>polkadot.js apps · <a href="https://github.com/polkadot-js/apps/pull/1804" rel="noopener" class="nw">JS console</a></span><span>awesome-vue · <a href="https://github.com/vuejs/awesome-vue/pull/776" rel="noopener" class="nw">vue-calculator</a>, <a href="https://github.com/vuejs/awesome-vue/pull/825" rel="noopener" class="nw">vue-wikipediaViewer</a></span></p></div>
+        <div class="row"><h3>Hackathon</h3><p>2nd place, Polkaworld Cup — Substrate blockchain hackathon, Shanghai, 2019.</p></div>
+        <div class="row"><h3>Community</h3><p>Organiser, freeCodeCamp Guangzhou, 2016–2017.</p></div>
+        <div class="row"><h3>Education</h3><p>Bachelor of Information Management &amp; Systems, Guangdong Pharmaceutical University.</p></div>
+        <div class="row"><h3>Languages</h3><p>English · Mandarin Chinese · Cantonese</p></div>
+      </div>
+    </section>
+
+    <section class="bye reveal">
+      <h2>Thanks for stopping by. See you at stand-up.</h2>
+      <p>Open to Software Engineer and AI Product Engineer roles · <a href="https://www.linkedin.com/in/hellocherryliang">Say hi on LinkedIn</a></p>
+    </section>
+
+    <nav class="foot mono" aria-label="Links">
+      <button id="back" type="button">Return to lobby</button>
+      <a href="https://www.linkedin.com/in/hellocherryliang">LinkedIn</a>
+      <a href="https://github.com/heyacherry">GitHub</a>
+    </nav>
+  </main>
+</div>
+
+<script>
+{
+const root=document.documentElement,body=document.body;
+const dark=matchMedia('(prefers-color-scheme: dark)');
+const qth=new URLSearchParams(location.search).get('theme');if(qth==='light'||qth==='dark')root.setAttribute('data-theme',qth);
+const setTheme=()=>{const th=root.getAttribute('data-theme');root.classList.toggle('night',th==='dark'||(!th&&dark.matches))};
+setTheme();dark.addEventListener?.('change',setTheme);
+
+const clock=document.getElementById('clock');
+const tick=()=>{try{clock.textContent='Auckland · '+new Intl.DateTimeFormat('en-NZ',{timeZone:'Pacific/Auckland',weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date())+' NZT'}catch(e){}};tick();setInterval(tick,30000);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+function revealAll(){document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('vis');else io.observe(el)})}
+function hideAll(){document.querySelectorAll('.reveal').forEach(el=>{el.classList.remove('vis');io.unobserve(el)})}
+
+/* rail fill */
+const tl=document.getElementById('tl'),jobs=[...document.querySelectorAll('.job')];
+function rail(){const r=tl.getBoundingClientRect(),mid=innerHeight*.62;tl.style.setProperty('--p',Math.max(0,Math.min(r.height,mid-r.top))+'px');jobs.forEach((j,i)=>j.classList.toggle('on',i===0||j.getBoundingClientRect().top+8<mid))}
+addEventListener('scroll',rail,{passive:true});addEventListener('resize',rail);
+
+/* lobby <-> office */
+const lobby=document.getElementById('lobby');
+const office=window.office={
+  inLobby:true,
+  show(instant){if(!this.inLobby)return;this.inLobby=false;cancelAuto();lobby.classList.add('leave');
+    setTimeout(()=>{lobby.style.display='none';body.classList.add('in');scrollTo(0,0);revealAll();rail()},instant?0:600)},
+  hide(){if(this.inLobby)return;scrollTo(0,0);body.classList.remove('in');hideAll();lobby.style.display='';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>lobby.classList.remove('leave')));this.inLobby=true;
+    dispatchEvent(new Event('lobby:enter'));if(!window.__badgeReady)startAuto()}
+};
+
+/* auto clock-in: 3s countdown, then the badge leaves (or the lobby fades if 3D is unavailable) */
+const autoEl=document.getElementById('auto'),autoBar=document.getElementById('autoBar'),autoTxt=document.getElementById('autoTxt'),AUTO=3000;let autoT=0,autoI=0;
+const fire=()=>window.__badgeExit?window.__badgeExit():office.show();
+function cancelAuto(){clearTimeout(autoT);clearInterval(autoI);autoT=autoI=0;autoEl.classList.add('off');autoBar.style.transition='none';autoBar.style.transform='scaleX(0)'}
+function startAuto(){cancelAuto();if(!office.inLobby)return;autoEl.classList.remove('off');let left=AUTO/1000;autoTxt.textContent=`Auto clock-in in ${left}s`;
+  autoBar.getBoundingClientRect();autoBar.style.transition=`transform ${AUTO}ms linear`;autoBar.style.transform='scaleX(1)';
+  autoI=setInterval(()=>{left=Math.max(1,left-1);autoTxt.textContent=`Auto clock-in in ${left}s`},1000);
+  autoT=setTimeout(()=>{cancelAuto();fire()},AUTO)}
+const hintEl=document.getElementById('hint');let hintWas='';
+function pull(k,armed){ // pull-to-clock-in feedback reuses the countdown bar
+  if(k<=0){if(hintWas){hintEl.textContent=hintWas;hintWas=''}return}
+  if(!hintWas)hintWas=hintEl.textContent;
+  autoEl.classList.remove('off');autoBar.style.transition='none';autoBar.style.transform=`scaleX(${k})`;
+  autoTxt.textContent=armed?'Release to clock in':'Keep pulling';hintEl.textContent=armed?'Let go!':'Pull down to clock in'}
+window.lobbyCtl={startAuto,cancelAuto,pull};
+
+document.getElementById('skip').addEventListener('click',()=>office.show());
+document.getElementById('back').addEventListener('click',()=>office.hide());
+addEventListener('keydown',e=>{if(office.inLobby&&(e.key==='Enter'||e.key===' ')&&e.target===body){e.preventDefault();fire()}});
+
+if(location.hash==='#resume')office.show(true);
+else setTimeout(()=>{if(!window.__badgeReady&&office.inLobby){document.getElementById('hint').textContent='Clocking in…';startAuto()}},2500);
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="lobby.js"></script>
+<script type="module" src="desk.js"></script>
+</body>
+</html>

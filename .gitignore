@@ -1,0 +1,14 @@
+# Source material
+docs/
+
+# Impeccable runtime
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+
+.DS_Store
+
+# Earlier transit-map version (local only)
+_archive/
+PRODUCT.md
